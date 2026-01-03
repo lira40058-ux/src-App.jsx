@@ -1,0 +1,42 @@
+// remove framer-motion import
+import { Card, CardContent } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+
+export default function HVACSite() {
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      <header className="p-6 bg-white shadow-md flex justify-between items-center">
+        <h1 className="text-2xl font-bold">We Get It Done HVAC</h1>
+        <nav className="space-x-4">
+          <a href="#home" className="hover:underline">Home</a>
+          <a href="#services" className="hover:underline">Services</a>
+          <a href="#contact" className="hover:underline">Contact</a>
+        </nav>
+      </header>
+
+      <section id="home" className="p-12 text-center">
+        <h2 className="text-4xl font-semibold mb-4">Reliable Heating & Cooling Solutions</h2>
+        <p className="text-lg">Fast, honest, and professional HVAC services you can trust.</p>
+      </section>
+
+      <section id="services" className="p-12 grid md:grid-cols-3 gap-6">
+        {['AC Repair', 'Heating Installation', 'Maintenance Plans', 'Duct Cleaning', 'Thermostat Upgrades', 'Emergency Service'].map(service => (
+          <div key={service} className="bg-white rounded-2xl shadow-lg p-6 text-center">
+            <h3 className="text-xl font-semibold mb-2">{service}</h3>
+            <p className="text-sm">Professional and affordable {service.toLowerCase()}.</p>
+          </div>
+        ))}
+      </section>
+
+      <section id="contact" className="p-12 bg-white">
+        <h2 className="text-3xl font-semibold mb-4 text-center">Contact Us</h2>
+        <form className="max-w-xl mx-auto grid gap-4">
+          <input className="border p-3 rounded-xl" placeholder="Your Name" />
+          <input className="border p-3 rounded-xl" placeholder="Phone Number" />
+          <textarea className="border p-3 rounded-xl" placeholder="How can we help?" />
+          <button className="bg-blue-600 text-white p-3 rounded-xl">Send Message</button>
+        </form>
+      </section>
+    </div>
+  )
+}
